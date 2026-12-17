@@ -1,0 +1,96 @@
+:root {
+  /* Fieldstone design tokens. Source of truth for colour, type, space and shape. */
+
+  --slate-950: #0D161E;
+  --slate-900: #14202B;
+  --slate-800: #1E2D3A;
+  --slate-700: #2C3D4B;
+  --slate-600: #43535F;
+  --slate-500: #5A6873;
+  --slate-400: #8893A0;
+  --slate-300: #B4BCC5;
+  --slate-200: #D6DBE0;
+  --slate-100: #E9ECEF;
+  --slate-50: #F3F5F7;
+
+  --copper-800: #75340D;
+  --copper-700: #944210;
+  --copper-600: #B4531A;
+  --copper-500: #C7632A;
+  --copper-300: #E08A4F;
+  --copper-100: #F6E0D0;
+  --copper-50: #FBF1E9;
+
+  --field-700: #225C44;
+  --field-600: #2B7355;
+  --field-100: #DCEBE2;
+  --field-50: #EDF5F0;
+
+  --signal-700: #8F1D17;
+  --signal-600: #B3261E;
+  --signal-100: #F8D9D6;
+  --signal-50: #FCEDEB;
+
+  --amber-700: #7A5200;
+  --amber-600: #9A6700;
+  --amber-100: #F5E4B8;
+  --amber-50: #FBF3DF;
+
+  --white: #FFFFFF;
+
+  /* Roles: use these in components, not the raw shades above. */
+  --bg: var(--white);
+  --bg-tint: var(--slate-50);
+  --bg-inverse: var(--slate-900);
+  --text: var(--slate-900);
+  --text-soft: var(--slate-600);
+  --text-muted: var(--slate-500);
+  --text-inverse: var(--white);
+  --text-inverse-soft: var(--slate-300);
+  --line: var(--slate-200);
+  --line-strong: var(--slate-300);
+  --action: var(--copper-600);
+  --action-hover: var(--copper-700);
+  --action-text: var(--white);
+  --link: var(--copper-700);
+  --focus: var(--copper-500);
+  --ok: var(--field-700);
+  --ok-bg: var(--field-50);
+  --urgent: var(--amber-700);
+  --urgent-bg: var(--amber-50);
+  --emergency: var(--signal-700);
+  --emergency-bg: var(--signal-50);
+
+  /* Type. The font variables are set by next/font in the site; the names after them are fallbacks. */
+  --font-display: var(--font-roboto-slab, 'Roboto Slab'), Rockwell, Georgia, serif;
+  --font-text: var(--font-public-sans, 'Public Sans'), system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+  --size-small: 0.875rem;   /* 14 */
+  --size-ui: 0.9375rem;     /* 15 */
+  --size-body: 1.0625rem;   /* 17 */
+  --size-lead: 1.25rem;     /* 20 */
+  --size-h3: 1.3125rem;     /* 21 */
+  --size-h2: clamp(1.875rem, 1.45rem + 1.8vw, 2.625rem);   /* 30 to 42 */
+  --size-h1: clamp(2.375rem, 1.55rem + 3.6vw, 3.75rem);    /* 38 to 60 */
+  --size-price: clamp(3.25rem, 2.6rem + 2.8vw, 4.5rem);
+
+  /* Space: a 4px base. */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+  --section: clamp(3.5rem, 2.4rem + 4.6vw, 6.5rem);
+  --gutter: clamp(1.25rem, 0.7rem + 2.4vw, 2.5rem);
+  --container: 72rem;
+  --mortar: clamp(0.5rem, 0.35rem + 0.6vw, 0.875rem);   /* the gap between stones */
+
+  /* Shape. Radius grows with the size of the thing. */
+  --radius-s: 6px;    /* buttons, chips, inputs */
+  --radius-m: 10px;   /* stones, tickets */
+  --radius-l: 16px;   /* large panels */
+  --shadow-ticket: 0 1px 2px rgba(20, 32, 43, 0.06), 0 14px 34px -14px rgba(20, 32, 43, 0.28);
+}
