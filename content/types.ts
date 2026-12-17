@@ -56,3 +56,52 @@ export type TableData = {
 export type JumpLink = { href: string; label: string };
 
 export type Versus = { title: string; points: string[] };
+
+/**
+ * Everything one trade page says. Each trade has a file in this folder that exports these by name,
+ * components/TradePage.tsx lays them out, and content/trades.ts lists the pages.
+ */
+export type TradeContent = {
+  /** The page's address, which is the search it is built for: "/plumbing-answering-service". */
+  path: string;
+  /** That search as a label: "Plumbing answering service". Used in the breadcrumb, the menus and what search engines are told. */
+  name: string;
+  /** The same phrase as it reads inside a sentence, with its article: ["a", "plumbing answering service"]. */
+  inSentence: [article: string, phrase: string];
+  /** Other names people search for the same service. Sent to search engines with the page. */
+  alternateNames: string[];
+  /** Who the service is for: "Plumbers and plumbing companies". Sent to search engines with the page. */
+  audience: string;
+  /** The trade the trial request form starts on when it is opened from this page. One of tradeOptions in site.ts. */
+  formTrade: string;
+  meta: { title: string; description: string };
+  hero: {
+    heading: string;
+    lead: string;
+    /** What the product picture shows, for people who can’t see it. */
+    shotLabel: string;
+  };
+  /** The short answer above the guide half of the page. */
+  inShort: string;
+  jumpLinks: JumpLink[];
+  definition: { heading: string; paragraphs: string[] };
+  /** The heading and lead above the three example calls. */
+  calls: { heading: string; lead: string };
+  scenarios: Scenario[];
+  /** The calls in the product picture at the top of the page, newest first. The first is shown open. */
+  heroCalls: CallRecord[];
+  emergencies: { heading: string; lead: string; steps: Step[] };
+  afterHours: { heading: string; lead: string; modes: Stone[]; close: string };
+  questions: { heading: string; lead: string; sets: Stone[] };
+  callTypes: { heading: string; lead: string; table: TableData };
+  cost: { heading: string; lead: string; table: TableData; after: string };
+  aiOrLive: { heading: string; sides: Versus[]; close: string };
+  worthIt: { heading: string; paragraphs: string[]; example: { label: string; body: string } };
+  choosing: { heading: string; lead: string; points: Step[]; close: string };
+  setup: { heading: string; steps: Step[] };
+  faqHeading: string;
+  faqs: Faq[];
+  /** Opens the line under the questions that points to the other trades: "Not a plumber?" */
+  notYou: string;
+  closing: { heading: string; body: string };
+};

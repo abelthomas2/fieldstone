@@ -9,6 +9,11 @@ import type { CallRecord, Faq, JumpLink, Scenario, Step, Stone, TableData, Versu
  */
 
 export const path = "/electrician-answering-service";
+export const name = "Electrician answering service";
+export const inSentence: [string, string] = ["an", "electrician answering service"];
+export const alternateNames = ["Answering service for electricians", "AI receptionist for electricians"];
+export const audience = "Electricians and electrical contractors";
+export const formTrade = "Electrical";
 
 export const meta = {
   title: "Electrician Answering Service: 24/7 AI, Free Trial",
@@ -18,6 +23,8 @@ export const meta = {
 export const hero = {
   heading: "The electrician answering service for calls you can’t take.",
   lead: "Fieldstone is a 24/7 answering service for electricians, run by an AI assistant set up for electrical work. It answers every call your shop can’t, asks what an electrician would ask, sends sparks-and-smoke calls straight to your on-call phone, and texts you everything else as a job.",
+  shotLabel:
+    "The Fieldstone call log with an emergency electrical call open, showing its recording, transcript and outcome, and the text message it sent. The calls are samples.",
 };
 
 export const inShort = `An electrician answering service picks up the phone when an electrical shop can’t, takes the caller’s details and gets urgent calls to whoever is on call. Fieldstone does it with an AI assistant: it answers 24 hours a day, follows a script written for electrical work, hands hazards to a person and texts you every job. It costs ${price} a month.`;
@@ -40,6 +47,11 @@ export const definition = {
     "An electrician answering service picks up when you can’t: in a panel, on a ladder, at dinner or asleep. It takes the caller’s name, address and problem, works out whether it can wait, and passes the job to you. Electrical contractors use one so a new customer never reaches voicemail and an emergency never waits until morning.",
     `Traditional services do this with call-center operators and bill by the minute. Fieldstone does it with an AI assistant. It answers every call at once, follows a script written for electrical work, and costs ${price} a month.`,
   ],
+};
+
+export const calls = {
+  heading: "How Fieldstone handles an electrical call",
+  lead: "Three calls every electrical shop gets, and what happens on each. The callers are made up.",
 };
 
 /** Names, numbers and addresses below are invented for the examples. */
@@ -363,6 +375,8 @@ export const setup = {
   ] satisfies Step[],
 };
 
+export const faqHeading = "Questions about answering services for electricians";
+
 export const faqs: Faq[] = [
   {
     q: "How much does an electrician answering service cost?",
@@ -436,6 +450,8 @@ export const faqs: Faq[] = [
     a: "It doesn’t guess. It takes a message, tells the caller someone will get back to them, and marks the ticket so you can see what it couldn’t answer.",
   },
 ];
+
+export const notYou = "Not an electrician?";
 
 export const closing = {
   heading: "Stop sending new customers to voicemail.",

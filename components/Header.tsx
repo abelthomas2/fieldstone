@@ -4,7 +4,10 @@ import { StartTrial } from "./Actions";
 import { SectionLink } from "./SectionLink";
 import { formatPhone, site } from "@/content/site";
 
-/** The homepage and the trade pages carry sections with these ids. From any other page the links go to the homepage's. */
+/**
+ * The homepage and the trade pages carry sections with these ids. From any other page the links go to the homepage's.
+ * "Trades" always goes to the homepage's list of trades, which links to each trade page.
+ */
 const sectionLinks = [
   { section: "how-it-works", label: "How it works" },
   { section: "pricing", label: "Pricing" },
@@ -20,7 +23,7 @@ export function Header() {
           <Logo variant="short" className="header__logo-short" />
         </Link>
         <nav className="header__nav" aria-label="Main">
-          <Link href="/electrician-answering-service">Electricians</Link>
+          <Link href="/#trades">Trades</Link>
           {sectionLinks.map((link) => (
             <SectionLink key={link.section} section={link.section}>
               {link.label}

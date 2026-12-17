@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Logo } from "./Logo";
 import { SectionLink } from "./SectionLink";
 import { formatPhone, site } from "@/content/site";
+import { tradePages } from "@/content/trades";
 
 export function Footer() {
   const owner = site.legalEntity ?? site.fullName;
@@ -15,9 +16,15 @@ export function Footer() {
             with an automated assistant, and it sends emergencies to a person.
           </p>
         </div>
+        <nav className="footer__nav" aria-label="Trades">
+          {tradePages.map((page) => (
+            <Link key={page.path} href={page.path}>
+              {page.name}
+            </Link>
+          ))}
+        </nav>
         <nav className="footer__nav" aria-label="Service">
           <Link href="/">Home</Link>
-          <Link href="/electrician-answering-service">Electrician answering service</Link>
           <SectionLink section="how-it-works">How it works</SectionLink>
           <SectionLink section="pricing">Pricing</SectionLink>
           <SectionLink section="faq">Questions</SectionLink>

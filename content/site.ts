@@ -15,10 +15,12 @@ export const site = {
   tagline: "The answering service built for the trades.",
 
   /**
-   * Where the site lives. CONFIRM when you deploy: if the live site answers without "www",
-   * set NEXT_PUBLIC_SITE_URL to that address so links and the sitemap match it.
+   * Where the site lives: the address visitors end up at. On Netlify that is the one without "www",
+   * and "www" redirects to it. Every page gives this address to search engines as its own and the
+   * sitemap lists it, so it has to match the address the site really answers at. If the primary
+   * domain in Netlify ever changes, change it here too (or set NEXT_PUBLIC_SITE_URL).
    */
-  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.tryfieldstone.com").replace(/\/$/, ""),
+  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://tryfieldstone.com").replace(/\/$/, ""),
 
   /**
    * The sign-up page your answering platform gives you, once the service is live.
@@ -112,9 +114,16 @@ export const capabilities = {
 /**
  * The pages that carry the "how it works", "pricing" and "questions" sections: the homepage and each trade page.
  * Menu links to those sections scroll within these pages, and lead to the homepage's sections from any other page.
- * Add each new trade page here.
+ * Add each new trade page here as well as to content/trades.ts. The build stops with a message if one is missing.
  */
-export const pagesWithSections = ["/", "/electrician-answering-service"];
+export const pagesWithSections = [
+  "/",
+  "/electrician-answering-service",
+  "/hvac-answering-service",
+  "/plumbing-answering-service",
+  "/contractor-answering-service",
+  "/property-management-answering-service",
+];
 
 /** The trades offered in the trial request form. They match the trades named on the homepage. */
 export const tradeOptions = ["Electrical", "HVAC", "Plumbing", "Contracting or remodeling", "Property management", "Other"];
