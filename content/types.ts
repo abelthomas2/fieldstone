@@ -38,7 +38,27 @@ export type Faq = { q: string; a: string };
 
 export type Step = { title: string; body: string };
 
-export type Stone = { title: string; body: string; accent?: boolean; href?: string; linkLabel?: string };
+/** A photo saved in public/photos. content/photos.ts lists them. */
+export type Photo = {
+  /** The file name without its width and extension: "plumber-under-sink" is saved as plumber-under-sink-800.webp, and so on. */
+  file: string;
+  /** What the photo shows, for people who can’t see it. */
+  alt: string;
+  /** The point to keep in view where a layout crops the photo, written as CSS object-position: "40% 55%". */
+  focus: string;
+  /** Who took it and the page it came from. Kept with the photo. Not shown on the site. */
+  credit: { name: string; source: string };
+};
+
+export type Stone = {
+  title: string;
+  body: string;
+  accent?: boolean;
+  href?: string;
+  linkLabel?: string;
+  /** Shown across the top of the stone. With a photo, the whole stone follows the link. */
+  photo?: Photo;
+};
 
 export type TableData = {
   /** Read out by screen readers and shown above the table on small screens. */
@@ -75,6 +95,8 @@ export type TradeContent = {
   /** The trade the trial request form starts on when it is opened from this page. One of tradeOptions in site.ts. */
   formTrade: string;
   meta: { title: string; description: string };
+  /** The trade at work. Shown beside the section that says what the service is, and on the homepage’s list of trades. */
+  photo: Photo;
   hero: {
     heading: string;
     lead: string;

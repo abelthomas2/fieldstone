@@ -8,6 +8,7 @@ import { DataTable } from "./DataTable";
 import { Example } from "./Example";
 import { FaqList } from "./FaqList";
 import { JsonLd } from "./JsonLd";
+import { Photo } from "./Photo";
 import { Pricing } from "./Pricing";
 import { ProductShot } from "./ProductShot";
 import { Steps } from "./Steps";
@@ -131,14 +132,21 @@ export function TradePage({ content }: { content: TradeContent }) {
 
       <Summary text={content.inShort} links={content.jumpLinks} />
 
+      {/* The photo comes after the words in the page itself, so the answer follows its question directly.
+          On a wide screen it is drawn under the heading, in the room beside the words. */}
       <section className="section" id="what-it-is" aria-labelledby="definition-heading">
-        <div className="container split">
+        <div className="container split split--photo">
           <h2 id="definition-heading">{definition.heading}</h2>
           <div className="split__body">
             {definition.paragraphs.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
           </div>
+          <Photo
+            photo={content.photo}
+            sizes="(min-width: 77rem) 31rem, (min-width: 56rem) 40vw, 100vw"
+            className="split__photo"
+          />
         </div>
       </section>
 

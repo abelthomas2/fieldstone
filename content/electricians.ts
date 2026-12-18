@@ -1,3 +1,4 @@
+import { photos } from "./photos";
 import { capabilities, cents, plan, price } from "./site";
 import type { CallRecord, Faq, JumpLink, Scenario, Step, Stone, TableData, Versus } from "./types";
 
@@ -14,6 +15,9 @@ export const inSentence: [string, string] = ["an", "electrician answering servic
 export const alternateNames = ["Answering service for electricians", "AI receptionist for electricians"];
 export const audience = "Electricians and electrical contractors";
 export const formTrade = "Electrical";
+
+/** The trade at work. photos.ts lists the photos and where each came from. */
+export const photo = photos.electricians;
 
 export const meta = {
   title: "Electrician Answering Service: 24/7 AI, Free Trial",

@@ -2,11 +2,13 @@ import Link from "next/link";
 import { Logo } from "./Logo";
 import { StartTrial } from "./Actions";
 import { SectionLink } from "./SectionLink";
+import { TradesMenu } from "./TradesMenu";
 import { formatPhone, site } from "@/content/site";
+import { tradePages } from "@/content/trades";
 
 /**
  * The homepage and the trade pages carry sections with these ids. From any other page the links go to the homepage's.
- * "Trades" always goes to the homepage's list of trades, which links to each trade page.
+ * "Trades" comes before them: a button that opens the list of trade pages (components/TradesMenu.tsx).
  */
 const sectionLinks = [
   { section: "how-it-works", label: "How it works" },
@@ -23,7 +25,7 @@ export function Header() {
           <Logo variant="short" className="header__logo-short" />
         </Link>
         <nav className="header__nav" aria-label="Main">
-          <Link href="/#trades">Trades</Link>
+          <TradesMenu items={tradePages.map((page) => ({ href: page.path, label: page.name }))} />
           {sectionLinks.map((link) => (
             <SectionLink key={link.section} section={link.section}>
               {link.label}

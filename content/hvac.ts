@@ -1,3 +1,4 @@
+import { photos } from "./photos";
 import { callsCovered, capabilities, cents, plan, price } from "./site";
 import type { CallRecord, Faq, JumpLink, Scenario, Step, Stone, TableData, Versus } from "./types";
 
@@ -14,6 +15,9 @@ export const inSentence: [string, string] = ["an", "HVAC answering service"];
 export const alternateNames = ["Answering service for HVAC companies", "AI receptionist for HVAC", "AI answering service for HVAC"];
 export const audience = "HVAC contractors and heating and cooling companies";
 export const formTrade = "HVAC";
+
+/** The trade at work. photos.ts lists the photos and where each came from. */
+export const photo = photos.hvac;
 
 export const meta = {
   title: "HVAC Answering Service: 24/7 AI, Free Trial",

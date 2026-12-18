@@ -1,3 +1,4 @@
+import { photos } from "./photos";
 import { capabilities, callsCovered, cents, plan, price, site } from "./site";
 import type { CallRecord, Faq, JumpLink, Step, Stone, TableData, Ticket } from "./types";
 
@@ -103,6 +104,8 @@ export const heroCalls: CallRecord[] = [
 
 export const definition = {
   heading: "What is an AI answering service?",
+  /** Hands that can’t pick up a phone: the reason the service exists. */
+  photo: photos.roofing,
   paragraphs: [
     "An AI answering service answers your business phone with an AI voice assistant when you can’t. It greets the caller in your company’s name, answers the questions you’ve given it answers to, takes down who is calling and why, and gets urgent calls to a person.",
     "You’ll also see it called an AI receptionist, an AI virtual receptionist or an AI phone answering system. They’re the same thing. What separates one from another is how well it knows your kind of business, what it does with an emergency, and how it bills.",
@@ -172,31 +175,35 @@ export const trades = {
       body: "Sorts sparks, smoke and outages from quotes for panels, chargers and generators.",
       href: "/electrician-answering-service",
       linkLabel: "Electrician answering service",
-      accent: true,
+      photo: photos.electricians,
     },
     {
       title: "HVAC",
       body: "Knows no heat and no cooling from a tune-up, and asks about the age and type of the system.",
       href: "/hvac-answering-service",
       linkLabel: "HVAC answering service",
+      photo: photos.hvac,
     },
     {
       title: "Plumbers",
       body: "Tells a burst pipe from a slow drain, and asks whether the water is shut off.",
       href: "/plumbing-answering-service",
       linkLabel: "Plumbing answering service",
+      photo: photos.plumbers,
     },
     {
       title: "Contractors and remodelers",
       body: "Gets the project, the budget range and the timeline before the call reaches you.",
       href: "/contractor-answering-service",
       linkLabel: "Contractor answering service",
+      photo: photos.contractors,
     },
     {
       title: "Property managers",
       body: "Takes maintenance requests by unit and sends real emergencies to the on-call tech.",
       href: "/property-management-answering-service",
       linkLabel: "Property management answering service",
+      photo: photos.propertyManagement,
     },
   ] satisfies Stone[],
   other: "Not in the trades? Fieldstone answers for any small business that takes calls for service or appointments, such as cleaners, landscapers, pest control and auto shops. You start from a general script and make it yours.",

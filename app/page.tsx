@@ -8,6 +8,7 @@ import { DataTable } from "@/components/DataTable";
 import { Example } from "@/components/Example";
 import { FaqList } from "@/components/FaqList";
 import { JsonLd } from "@/components/JsonLd";
+import { Photo } from "@/components/Photo";
 import { Pricing } from "@/components/Pricing";
 import { ProductShot } from "@/components/ProductShot";
 import { Steps } from "@/components/Steps";
@@ -99,14 +100,21 @@ export default function HomePage() {
 
       <Summary text={inShort} links={jumpLinks} />
 
+      {/* The photo comes after the words in the page itself, so the answer follows its question directly.
+          On a wide screen it is drawn under the heading, in the room beside the words. */}
       <section className="section" id="what-it-is" aria-labelledby="definition-heading">
-        <div className="container split">
+        <div className="container split split--photo">
           <h2 id="definition-heading">{definition.heading}</h2>
           <div className="split__body">
             {definition.paragraphs.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
           </div>
+          <Photo
+            photo={definition.photo}
+            sizes="(min-width: 77rem) 31rem, (min-width: 56rem) 40vw, 100vw"
+            className="split__photo"
+          />
         </div>
       </section>
 

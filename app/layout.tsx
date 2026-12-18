@@ -4,6 +4,7 @@ import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { JsonLd } from "@/components/JsonLd";
+import { PageGround } from "@/components/PageGround";
 import { TrialRequest } from "@/components/TrialRequest";
 import { site } from "@/content/site";
 
@@ -33,13 +34,18 @@ export const metadata: Metadata = {
   formatDetection: { telephone: false },
 };
 
+/* The colour browsers that honour it give their own bars: the header's white, so the top of the
+   screen and the header read as one. Newer iPhones ignore it and use the page's background instead,
+   which components/PageGround.tsx looks after. */
 export const viewport: Viewport = {
-  themeColor: "#14202B",
+  themeColor: "#FFFFFF",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${robotoSlab.variable} ${publicSans.variable}`}>
+    /* Links inside a page scroll smoothly (globals.css). data-scroll-behavior tells Next.js to switch that
+       off while it moves to another page, so a new page opens at its top instead of scrolling up to it. */
+    <html lang="en" className={`${robotoSlab.variable} ${publicSans.variable}`} data-scroll-behavior="smooth">
       <body>
         <a className="skip-link" href="#main">
           Skip to the main content
@@ -47,6 +53,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Header />
         <main id="main">{children}</main>
         <Footer />
+        <PageGround />
         {site.signupUrl ? null : <TrialRequest />}
         <JsonLd
           data={{

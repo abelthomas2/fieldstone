@@ -1,3 +1,4 @@
+import { photos } from "./photos";
 import { capabilities, cents, plan, price } from "./site";
 import type { CallRecord, Faq, JumpLink, Scenario, Step, Stone, TableData, Versus } from "./types";
 
@@ -18,6 +19,9 @@ export const alternateNames = [
 ];
 export const audience = "Property managers, landlords and property management companies";
 export const formTrade = "Property management";
+
+/** The trade at work. photos.ts lists the photos and where each came from. */
+export const photo = photos.propertyManagement;
 
 export const meta = {
   title: "Property Management Answering Service: 24/7 AI",

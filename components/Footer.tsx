@@ -7,7 +7,7 @@ import { tradePages } from "@/content/trades";
 export function Footer() {
   const owner = site.legalEntity ?? site.fullName;
   return (
-    <footer className="footer">
+    <footer className="footer" data-dark-end>
       <div className="container footer__inner">
         <div className="footer__brand">
           <Logo variant="full" reversed className="footer__logo" />
